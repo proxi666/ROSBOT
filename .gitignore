@@ -1,0 +1,47 @@
+# Database and Large Files
+ros2_rag_db_v2/
+rosbot_offline_pack/
+*.db
+*.sqlite
+*.tar
+
+# Raw Data (Exclude from repo)
+data_creation/books/
+data_creation/dataset/
+data_creation/gitingest/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies and Builds
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+.ms-playwright/
+.crawl4ai/
+
+# System Files
+.DS_Store
+.serena/
+.gemini/
+
+# Temporary or large artifacts
+*.log
+
+# Documentation & Presentations (Local Only)
+*.pptx
+*.pdf
+PPT_CONTENT.md
+PPT_REVIEW.md
+PRESENTATION_WALKTHROUGH.md
+PROJECT_DOCUMENTATION.md
+ADVANCED_ARCHITECTURE.md
+*.png
+*.jpg

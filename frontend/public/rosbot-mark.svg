@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="ROSBOT mark">
+  <rect width="128" height="128" rx="28" fill="#0f172a"/>
+  <path d="M34 82V52c0-10 8-18 18-18h24c10 0 18 8 18 18v30c0 10-8 18-18 18H52c-10 0-18-8-18-18Z" fill="#f8fafc"/>
+  <path d="M52 34 64 18l12 16" fill="none" stroke="#2dd4bf" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="54" cy="64" r="7" fill="#0f766e"/>
+  <circle cx="74" cy="64" r="7" fill="#0f766e"/>
+  <path d="M52 82h24" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>
+  <path d="M24 58h10M94 58h10M24 76h10M94 76h10" stroke="#2dd4bf" stroke-width="8" stroke-linecap="round"/>
+</svg>
+

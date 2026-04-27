@@ -1,0 +1,5 @@
+# Optional cloud-provider dependencies
+groq==0.32.0
+langchain-groq==0.2.0
+langchain-google-genai
+

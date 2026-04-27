@@ -1,0 +1,6 @@
+# Optional data-building dependencies
+crawl4ai
+docling
+langchain-text-splitters
+PyYAML
+

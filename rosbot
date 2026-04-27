@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+APP_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+export DB_PERSIST_DIR="${DB_PERSIST_DIR:-$APP_DIR/ros2_rag_db_v2}"
+export CHECKPOINT_DB="${CHECKPOINT_DB:-$DB_PERSIST_DIR/checkpoints.sqlite}"
+export HF_HOME="${HF_HOME:-$APP_DIR/hf_cache}"
+export TRANSFORMERS_CACHE="$HF_HOME"
+export SENTENCE_TRANSFORMERS_HOME="$HF_HOME"
+export PYTHONPATH="$APP_DIR"
+
+if [ ! -d "$DB_PERSIST_DIR" ] || [ -z "$(ls -A "$DB_PERSIST_DIR" 2>/dev/null)" ]; then
+  echo "[rosbot] Vector store not found at $DB_PERSIST_DIR."
+  DATA_DIR="${DATA_DIR:-$APP_DIR/data_creation/dataset}"
+  if [ -d "$DATA_DIR" ]; then
+    echo "[rosbot] Building vector store from $DATA_DIR..."
+    DB_PERSIST_DIR="$DB_PERSIST_DIR" DATA_DIR="$DATA_DIR" python -m src.indexer
+  else
+    echo "[rosbot] Dataset directory not found at $DATA_DIR."
+    echo "[rosbot] Create an index with python -m src.indexer or mount an existing vector store."
+    exit 1
+  fi
+fi
+
+if command -v ollama >/dev/null 2>&1 && ! pgrep -x ollama >/dev/null 2>&1; then
+  echo "[rosbot] Starting Ollama service..."
+  nohup ollama serve >/tmp/ollama.log 2>&1 &
+  sleep 2
+fi
+
+MODEL="${LLM_MODEL:-qwen2.5-coder:7b}"
+if command -v ollama >/dev/null 2>&1 && ! ollama list 2>/dev/null | grep -q "$MODEL"; then
+  echo "[rosbot] Model '$MODEL' is not available in the local Ollama store."
+  echo "[rosbot] Pull it with: ollama pull $MODEL"
+elif ! command -v ollama >/dev/null 2>&1; then
+  echo "[rosbot] Using external Ollama endpoint: ${OLLAMA_BASE_URL:-http://localhost:11434}"
+fi
+
+echo "[rosbot] Launching API..."
+exec python -m uvicorn src.server:app --host "${HOST:-0.0.0.0}" --port "${PORT:-8000}" --log-level info
